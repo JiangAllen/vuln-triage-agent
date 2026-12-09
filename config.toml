@@ -1,0 +1,12 @@
+# LLM 設定。切換雲端／本地：改下面 profile 這一行，或設環境變數 VT_PROFILE=local。
+# 雲端金鑰只從環境變數 OPENAI_API_KEY 讀，不要寫在這裡。
+profile = "cloud"
+
+[cloud]
+base_url = "https://api.openai.com/v1"
+model = "gpt-6.1-terra"
+reasoning_effort = "none"  # 這個模型在 chat completions 帶工具時只接受 none
+
+[local]
+base_url = "http://localhost:11434/v1"
+model = "qwen2.5:7b-instruct"

@@ -1,0 +1,27 @@
+[project]
+name = "vuln-triage"
+version = "0.1.0"
+description = "弱點通報分級 multi-agent demo"
+readme = "README.md"
+authors = [
+    { name = "JiangAllen", email = "wwlwyovwkn83999@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.2.22",
+    "openai>=3.55.1",
+    "pyyaml>=6.0.3",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+vt = "vuln_triage.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

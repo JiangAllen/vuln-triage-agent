@@ -1,0 +1,48 @@
+# 虛構「示範製造廠」資產清單（非任何真實公司設備）。
+# name：盤點表上的自由文字，agent 只看得到 name/type/exposure/criticality。
+# cpe：隱藏欄位，只給評分用（標準答案）。版本刻意挑舊版，好讓 KEV 漏洞有考題。
+# exposure：internet＝對外、internal＝內網、isolated＝隔離網段；criticality：3 最關鍵。
+
+# ---- IT ----
+- {id: it-fw-01, name: 北區廠 FortiGate 防火牆 7.2, type: IT, exposure: internet, criticality: 3,
+   cpe: "cpe:2.3:o:fortinet:fortios:7.2.4:*:*:*:*:*:*:*"}
+- {id: it-fw-02, name: 總部 Palo Alto 次世代防火牆（PAN-OS 10.2）, type: IT, exposure: internet, criticality: 3,
+   cpe: "cpe:2.3:o:paloaltonetworks:pan-os:10.2.4:*:*:*:*:*:*:*"}
+- {id: it-vpn-01, name: 員工遠端 VPN 閘道 Ivanti Connect Secure 22.7, type: IT, exposure: internet, criticality: 3,
+   cpe: "cpe:2.3:a:ivanti:connect_secure:22.7:r2.3:*:*:*:*:*:*"}
+- {id: it-vpn-02, name: 協力廠商遠端桌面閘道 NetScaler 13.1, type: IT, exposure: internet, criticality: 2,
+   cpe: "cpe:2.3:a:citrix:netscaler_gateway:13.1-49.15:*:*:*:*:*:*:*"}
+- {id: it-mail-01, name: 郵件伺服器 Exchange 2019 CU12, type: IT, exposure: internet, criticality: 2,
+   cpe: "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_12:*:*:*:*:*:*"}
+- {id: it-ad-01, name: 網域控制站（Windows Server 2019）, type: IT, exposure: internal, criticality: 3,
+   cpe: "cpe:2.3:o:microsoft:windows_server_2019:10.0.17763.4252:*:*:*:*:*:x64:*"}
+- {id: it-erp-01, name: ERP 應用伺服器 Win2022, type: IT, exposure: internal, criticality: 3,
+   cpe: "cpe:2.3:o:microsoft:windows_server_2022:10.0.20348.1607:*:*:*:*:*:x64:*"}
+- {id: it-vc-01, name: 虛擬化管理平台 vCenter 7.0 U3, type: IT, exposure: internal, criticality: 3,
+   cpe: "cpe:2.3:a:vmware:vcenter_server:7.0:update3:*:*:*:*:*:*"}
+- {id: it-esx-01, name: 機房虛擬化主機 ESXi 7.0 U3i, type: IT, exposure: internal, criticality: 3,
+   cpe: "cpe:2.3:o:vmware:esxi:7.0:update_3i:*:*:*:*:*:*"}
+- {id: it-sp-01, name: 內部公告入口網站 SharePoint 2019, type: IT, exposure: internal, criticality: 1,
+   cpe: "cpe:2.3:a:microsoft:sharepoint_server:2019:*:*:*:enterprise:*:*:*"}
+- {id: it-rt-01, name: 南區倉庫 MikroTik 路由器 7.12, type: IT, exposure: internet, criticality: 1,
+   cpe: "cpe:2.3:o:mikrotik:routeros:7.12:*:*:*:*:*:*:*"}
+- {id: it-cam-01, name: 辦公大樓門口監視攝影機（海康 DS-2CD2032，韌體版本未登記）, type: IT, exposure: internal, criticality: 1,
+   cpe: "cpe:2.3:o:hikvision:ds-2cd2032-i_firmware:-:*:*:*:*:*:*:*"}
+
+# ---- OT（工控）----
+- {id: ot-plc-01, name: 窯爐產線 PLC 西門子 S7-1518 MFP 韌體 3.1.5, type: OT, exposure: isolated, criticality: 3,
+   cpe: "cpe:2.3:o:siemens:simatic_s7-1500_cpu_1518-4_pn\\/dp_mfp_firmware:3.1.5:*:*:*:*:*:*:*"}
+- {id: ot-plc-02, name: 原料輸送線 PLC 施耐德 Modicon M340（FW 3.20）, type: OT, exposure: isolated, criticality: 2,
+   cpe: "cpe:2.3:o:schneider-electric:modicon_m340_firmware:3.20:*:*:*:*:*:*:*"}
+- {id: ot-fw-01, name: IT/OT 邊界工業防火牆 RUGGEDCOM APE1808, type: OT, exposure: internal, criticality: 3,
+   cpe: "cpe:2.3:o:siemens:ruggedcom_ape1808_firmware:-:*:*:*:*:*:*:*"}
+- {id: ot-sw-01, name: 產線工業交換器 SCALANCE XC208, type: OT, exposure: isolated, criticality: 2,
+   cpe: "cpe:2.3:o:siemens:scalance_xc208_firmware:-:*:*:*:*:*:*:*"}
+- {id: ot-ews-01, name: 控制工程師站（Studio 5000 Logix Designer v32）, type: OT, exposure: internal, criticality: 3,
+   cpe: "cpe:2.3:a:rockwellautomation:studio_5000_logix_designer:32.00:*:*:*:*:*:*:*"}
+- {id: ot-cn-01, name: 產線資料蒐集節點 SIMATIC CN 4100（FW 4.0）, type: OT, exposure: isolated, criticality: 2,
+   cpe: "cpe:2.3:o:siemens:simatic_cn_4100_firmware:4.0:*:*:*:*:*:*:*"}
+- {id: ot-gw-01, name: 磅秤序列轉網路閘道 Moxa NPort 5150AI-M12（FW 1.5）, type: OT, exposure: isolated, criticality: 1,
+   cpe: "cpe:2.3:o:moxa:nport_5150ai-m12_firmware:1.5:*:*:*:*:*:*:*"}
+- {id: ot-hmi-01, name: 中控室監控畫面 WinCC 7.5, type: OT, exposure: internal, criticality: 2,
+   cpe: "cpe:2.3:a:siemens:simatic_wincc:7.5:*:*:*:*:*:*:*"}
